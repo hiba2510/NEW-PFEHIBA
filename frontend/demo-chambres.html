@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>IBN JAZZAR - Gestion Chambres</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <style>
+        body { background-color: #f8f9fa; font-family: 'Segoe UI', system-ui, sans-serif; color: #333; margin:0;}
+        .bg-ibn-blue { background-color: #0b408b !important; }
+        .text-ibn-blue { color: #0b408b !important; }
+        .sidebar { width: 260px; min-height: 100vh; background-color: white; border-right: 1px solid #dee2e6; }
+        .sidebar-link { border-radius: 8px; padding: 12px 20px; font-weight: 500; transition: all 0.2s; color: #212529; text-decoration:none; display:flex; align-items:center; gap: 10px; margin-bottom: 5px; }
+        .sidebar-link:hover { background-color: #f4f7f9; }
+        .sidebar-link.active { background-color: #f8f9fa; color: #212529 !important; }
+        .sidebar-link.active i { color: #0d6efd !important; }
+        .btn-primary-ibn { background-color: #0b408b; border-color: #0b408b; color: white; transition: 0.2s; }
+        .btn-primary-ibn:hover { background-color: #0a3575; color: white;}
+        .room-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+        .room-card { background: white; border-radius: 12px; padding: 1.25rem; border: none; box-shadow: 0 0.125rem 0.25rem rgba(0,0,0,0.05); display: flex; flex-direction: column; min-height: 220px; }
+        .badge-room-type { font-size: 0.7rem; font-weight: 800; letter-spacing: 1px; color: #6c757d; }
+        .status-badge { font-size: 0.7rem; font-weight: 800; padding: 4px 10px; border-radius: 50px; letter-spacing: 0.5px; text-transform: uppercase;}
+        .status-occupee { background-color: #0b408b; color: white; }
+        .status-libre { background-color: #e6f0fa; color: #0b408b; }
+        .status-maint { background-color: #994c1e; color: white; }
+        .room-actions { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; padding-top: 1rem; }
+        .assign-btn { border: 1px dashed #ced4da; background: transparent; color: #0b408b; font-weight: bold; border-radius: 8px; padding: 12px; width: 100%; text-align: center; cursor: pointer; transition: 0.2s;}
+        .assign-btn:hover { background: #e6f0fa; border-color: #0b408b; }
+        .floating-add-btn { position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; border-radius: 50%; background-color: #0b408b; color: white; display: flex; justify-content: center; align-items: center; box-shadow: 0 4px 12px rgba(11, 64, 139, 0.4); cursor: pointer; transition: 0.2s; z-index: 1000;}
+        .floating-add-btn:hover { transform: scale(1.05); background-color: #0a3575; }
+    </style>
+</head>
+<body>
+    <div class="d-flex w-100 h-100">
+        <!-- Sidebar -->
+        <div class="sidebar d-flex flex-column p-4">
+            <div class="mb-5">
+                <h5 class="fw-bold mb-0 text-ibn-blue" style="letter-spacing: 1px">FOYER UNIVERSITAIRE</h5>
+                <h5 class="fw-bold mb-1 text-ibn-blue" style="letter-spacing: 1px">IBN JAZZAR</h5>
+                <small class="text-muted" style="font-size: 0.75rem; letter-spacing: 1px">Gestion Institutionnelle</small>
+            </div>
+            
+            <ul class="nav flex-column mb-auto">
+                <li class="nav-item"><a href="demo-direction.html" class="sidebar-link"><i class="bi bi-grid-1x2"></i> Tableau de bord</a></li>
+                <li class="nav-item border-end border-primary border-4" style="margin-right: -24px; padding-right: 24px;">
+                    <a href="demo-chambres.html" class="sidebar-link active"><i class="bi bi-door-closed fw-bold" style="color: #0d6efd;"></i> <span class="fw-bold text-dark">Chambres</span></a>
+                </li>
+                <li class="nav-item"><a href="#" class="sidebar-link"><i class="bi bi-cash-stack"></i> Paiements</a></li>
+                <li class="nav-item"><a href="demo-etudiantes.html" class="sidebar-link"><i class="bi bi-people"></i> Étudiantes</a></li>
+                <li class="nav-item"><a href="#" class="sidebar-link"><i class="bi bi-card-checklist"></i> Affectations</a></li>
+                <li class="nav-item"><a href="#" class="sidebar-link"><i class="bi bi-shield-lock"></i> Accès</a></li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-grow-1 d-flex flex-column" style="overflow-y: auto; height: 100vh;">
+            <!-- Topbar -->
+            <header class="bg-white border-bottom py-3 px-4 d-flex justify-content-between align-items-center">
+                <h4 class="fw-bold text-ibn-blue mb-0">Gestion des Chambres</h4>
+                
+                <div class="d-flex align-items-center gap-4">
+                    <i class="bi bi-bell fs-5 text-muted cursor-pointer"></i>
+                    <i class="bi bi-gear fs-5 text-muted cursor-pointer"></i>
+                    <div class="rounded border border-secondary border-opacity-25 overflow-hidden shadow-sm" style="width: 35px; height: 35px; cursor:pointer;">
+                        <img src="https://ui-avatars.com/api/?name=Admin&background=0b408b&color=fff" alt="Avatar" width="100%" height="100%" />
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="p-4 position-relative">
+                
+                <!-- Filters & Stats row -->
+                <div class="d-flex gap-4 mb-4">
+                    <!-- Config Card -->
+                    <div class="card border-0 shadow-sm rounded-4 p-4 flex-grow-1 bg-white">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h6 class="fw-bold mb-0 text-dark">Configuration de l'affichage</h6>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-primary-ibn rounded-3 px-4 py-1 fw-semibold" style="font-size: 0.9rem;">Appliquer</button>
+                                <button class="btn btn-light rounded-3 px-4 py-1 text-dark fw-semibold" style="font-size: 0.9rem; background-color: #e9ecef; border:none;">Réinitialiser</button>
+                            </div>
+                        </div>
+                        <div class="row align-items-end">
+                            <div class="col-md-5">
+                                <label class="text-muted fw-bold mb-2" style="font-size:0.7rem; letter-spacing: 1px;">BLOC</label>
+                                <div class="d-flex" style="border: 1px solid #0b408b; border-radius: 6px; overflow: hidden;">
+                                    <div class="py-2 px-4 fw-bold text-center flex-grow-1 bg-white text-ibn-blue" style="border-right: 1px solid #0b408b; cursor: pointer;">Bloc A</div>
+                                    <div class="py-2 px-4 fw-bold text-center flex-grow-1 text-muted" style="background-color: #e9ecef; cursor: pointer;">Bloc B</div>
+                                </div>
+                            </div>
+                            <div class="col-md-7">
+                                <label class="text-muted fw-bold mb-2" style="font-size:0.7rem; letter-spacing: 1px;">TYPE DE CHAMBRE</label>
+                                <select class="form-select border border-secondary border-opacity-50 py-2 px-3 fw-bold text-ibn-blue shadow-none" style="border-radius: 6px;">
+                                    <option>Tous les types</option>
+                                    <option>Simple</option>
+                                    <option>Double</option>
+                                    <option>Triple</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stats Card -->
+                    <div class="card shadow-sm rounded-4 text-white p-4 bg-ibn-blue" style="min-width: 320px; border: none;">
+                        <div class="text-uppercase opacity-75 fw-bold mb-2" style="font-size: 0.75rem; letter-spacing: 1px">OCCUPATION TOTALE</div>
+                        <h1 class="fw-bold display-4 mb-3">84%</h1>
+                        <div class="d-flex justify-content-between mt-auto">
+                            <div>
+                                <div class="fw-semibold" style="font-size: 0.75rem; opacity: 0.8">Libres</div>
+                                <div class="fw-bold fs-5">12</div>
+                            </div>
+                            <div>
+                                <div class="fw-semibold" style="font-size: 0.75rem; opacity: 0.8">Occupées</div>
+                                <div class="fw-bold fs-5">68</div>
+                            </div>
+                            <div>
+                                <div class="fw-semibold" style="font-size: 0.75rem; opacity: 0.8">Maintenance</div>
+                                <div class="fw-bold fs-5">4</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Legend -->
+                <div class="d-flex gap-4 mb-3 fw-semibold text-muted" style="font-size: 0.9rem;">
+                    <div class="d-flex align-items-center gap-2"><span style="width:14px; height:14px; border-radius:50%; background-color:#dce4f0;"></span> Libre</div>
+                    <div class="d-flex align-items-center gap-2"><span style="width:14px; height:14px; border-radius:50%; background-color:#0b408b;"></span> Occupée</div>
+                    <div class="d-flex align-items-center gap-2"><span style="width:14px; height:14px; border-radius:50%; background-color:#994c1e;"></span> En maintenance</div>
+                </div>
+
+                <!-- Divider Bloc A -->
+                <div class="position-relative text-center mb-4 mt-4">
+                    <hr class="text-muted opacity-25" style="position: absolute; width: 100%; top: 50%; transform: translateY(-50%); margin:0;">
+                    <span class="px-4 py-1 fw-bold rounded-pill" style="background-color: #e6f0fa; color: #0b408b; position: relative; display: inline-block;">Bloc A — Étage 1</span>
+                </div>
+
+                <!-- Room Grid Bloc A -->
+                <div class="room-grid mb-5">
+                    <!-- Card 101 -->
+                    <div class="room-card">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="badge-room-type text-uppercase">SIMPLE • 101</span>
+                            <span class="status-badge status-occupee">OCCUPÉE</span>
+                        </div>
+                        <h5 class="fw-bold text-dark mb-1">Amira</h5>
+                        <h5 class="fw-bold text-dark mb-3">Mansour</h5>
+                        <div class="text-muted mb-1" style="font-size: 0.8rem;"><i class="bi bi-calendar-check me-2"></i> Contrat : Juil 2024</div>
+                        <div class="text-muted" style="font-size: 0.8rem;"><i class="bi bi-cash me-2"></i> Statut : À jour</div>
+                        <div class="room-actions">
+                            <a href="#" class="text-ibn-blue fw-bold text-decoration-none" style="font-size: 0.85rem;">Détails</a>
+                            <i class="bi bi-three-dots-vertical text-muted cursor-pointer"></i>
+                        </div>
+                    </div>
+
+                    <!-- Card 102 -->
+                    <div class="room-card">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="badge-room-type text-uppercase">DOUBLE • 102</span>
+                            <span class="status-badge status-libre">LIBRE</span>
+                        </div>
+                        <h4 class="fw-bold text-muted fst-italic mb-4 mt-2" style="opacity: 0.5;">Disponible</h4>
+                        <div class="assign-btn mb-3">
+                            + Assigner
+                        </div>
+                        <div class="room-actions">
+                            <a href="#" class="text-ibn-blue fw-bold text-decoration-none" style="font-size: 0.85rem;">Gérer</a>
+                            <i class="bi bi-three-dots-vertical text-muted cursor-pointer"></i>
+                        </div>
+                    </div>
+
+                    <!-- Card 103 -->
+                    <div class="room-card">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="badge-room-type text-uppercase">SIMPLE • 103</span>
+                            <span class="status-badge status-occupee">OCCUPÉE</span>
+                        </div>
+                        <h5 class="fw-bold text-dark mb-1">Meriem</h5>
+                        <h5 class="fw-bold text-dark mb-3">Ben Salem</h5>
+                        <div class="text-muted mb-1" style="font-size: 0.8rem;"><i class="bi bi-calendar-check me-2"></i> Contrat : Août 2024</div>
+                        <div class="text-danger fw-bold" style="font-size: 0.8rem;"><i class="bi bi-exclamation-triangle me-2"></i> Impayé : 1 mois</div>
+                        <div class="room-actions">
+                            <a href="#" class="text-ibn-blue fw-bold text-decoration-none" style="font-size: 0.85rem;">Détails</a>
+                            <i class="bi bi-three-dots-vertical text-muted cursor-pointer"></i>
+                        </div>
+                    </div>
+
+                    <!-- Card 104 -->
+                    <div class="room-card">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="badge-room-type text-uppercase">TRIPLE • 104</span>
+                            <span class="status-badge status-maint">MAINTENANCE</span>
+                        </div>
+                        <h6 class="fw-bold text-dark mt-2 mb-1">Réparation</h6>
+                        <h6 class="fw-bold text-dark mb-3">Climatisation</h6>
+                        <div class="text-muted mb-1" style="font-size: 0.8rem;"><i class="bi bi-wrench me-2"></i> Début : 12/10/2023</div>
+                        <div class="text-muted" style="font-size: 0.8rem;"><i class="bi bi-person-gear me-2"></i> Tech : Foued T.</div>
+                        <div class="room-actions">
+                            <a href="#" class="text-ibn-blue fw-bold text-decoration-none" style="font-size: 0.85rem;">Historique</a>
+                            <i class="bi bi-three-dots-vertical text-muted cursor-pointer"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Divider Bloc B -->
+                <div class="position-relative text-center mb-4 mt-4">
+                    <hr class="text-muted opacity-25" style="position: absolute; width: 100%; top: 50%; transform: translateY(-50%); margin:0;">
+                    <span class="px-4 py-1 fw-bold rounded-pill" style="background-color: #e6f0fa; color: #0b408b; position: relative; display: inline-block;">Bloc B — Étage 1</span>
+                </div>
+
+                <!-- Room Grid Bloc B -->
+                <div class="room-grid mb-4">
+                    <!-- Card 201 -->
+                    <div class="room-card">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="badge-room-type text-uppercase">DOUBLE • 201</span>
+                            <span class="status-badge status-occupee">OCCUPÉE</span>
+                        </div>
+                        <h5 class="fw-bold text-dark mb-1">Fatma</h5>
+                        <h5 class="fw-bold text-dark mb-3">Gharbi</h5>
+                        <div class="p-2 bg-light rounded text-muted mb-2" style="font-size: 0.8rem;">
+                            Colocataire : <span class="text-ibn-blue fw-bold ms-1">Leila Trabelsi</span>
+                        </div>
+                        <div class="room-actions mt-auto">
+                            <a href="#" class="text-ibn-blue fw-bold text-decoration-none" style="font-size: 0.85rem;">Détails</a>
+                            <i class="bi bi-three-dots-vertical text-muted cursor-pointer"></i>
+                        </div>
+                    </div>
+
+                    <!-- Card 202 -->
+                    <div class="room-card">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="badge-room-type text-uppercase">SIMPLE • 202</span>
+                            <span class="status-badge status-occupee">OCCUPÉE</span>
+                        </div>
+                        <h5 class="fw-bold text-dark mb-1">Sarra Dridi</h5>
+                        
+                        <div class="room-actions">
+                            <a href="#" class="text-ibn-blue fw-bold text-decoration-none" style="font-size: 0.85rem;">Détails</a>
+                            <i class="bi bi-three-dots-vertical text-muted cursor-pointer"></i>
+                        </div>
+                    </div>
+
+                    <!-- Card 203 -->
+                    <div class="room-card">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="badge-room-type text-uppercase">SIMPLE • 203</span>
+                            <span class="status-badge status-libre">LIBRE</span>
+                        </div>
+                        <h4 class="fw-bold text-muted fst-italic mb-4 mt-2" style="opacity: 0.5;">Disponible</h4>
+                        <div class="assign-btn mb-3">
+                            + Assigner
+                        </div>
+                        <div class="room-actions">
+                            <a href="#" class="text-ibn-blue fw-bold text-decoration-none" style="font-size: 0.85rem;">Gérer</a>
+                            <i class="bi bi-three-dots-vertical text-muted cursor-pointer"></i>
+                        </div>
+                    </div>
+
+                    <!-- Card 204 -->
+                    <div class="room-card">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="badge-room-type text-uppercase">DOUBLE • 204</span>
+                            <span class="status-badge status-libre">LIBRE</span>
+                        </div>
+                        <h4 class="fw-bold text-muted fst-italic mb-4 mt-2" style="opacity: 0.5;">Disponible</h4>
+                        <div class="assign-btn mb-3">
+                            + Assigner
+                        </div>
+                        <div class="room-actions">
+                            <a href="#" class="text-ibn-blue fw-bold text-decoration-none" style="font-size: 0.85rem;">Gérer</a>
+                            <i class="bi bi-three-dots-vertical text-muted cursor-pointer"></i>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Action Button -->
+    <div class="floating-add-btn fs-3">
+        <i class="bi bi-plus"></i>
+    </div>
+
+</body>
+</html>

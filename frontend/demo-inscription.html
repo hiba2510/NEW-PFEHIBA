@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>IBN JAZZAR - Inscription Nouvelle Étudiante</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <style>
+        body { background-color: #f4f7fa; font-family: 'Segoe UI', system-ui, sans-serif; color: #333; }
+        .topbar { background: white; border-bottom: 1px solid #e0e6ed; padding: 1rem 3rem; display: flex; justify-content: space-between; align-items: center; }
+        .nav-link-top { color: #6c757d; font-weight: 600; text-decoration: none; padding: 0.5rem 0; margin-right: 2rem; position: relative;}
+        .nav-link-top.active { color: #0b408b; }
+        .nav-link-top.active::after { content: ''; position: absolute; bottom: -16px; left: 0; width: 100%; height: 3px; background-color: #0b408b; border-radius: 3px 3px 0 0;}
+        .bg-ibn-blue { background-color: #0b408b !important; }
+        .text-ibn-blue { color: #0b408b !important; }
+        .form-control, .form-select { background-color: #e2e8f0; border: none; padding: 0.8rem 1rem; border-radius: 6px; font-size: 0.9rem; font-weight: 500; color: #495057;}
+        .form-control::placeholder { color: #94a3b8; }
+        .form-control:focus, .form-select:focus { background-color: #d8e2ea; box-shadow: none; outline: none;}
+        .form-label { font-size: 0.65rem; font-weight: 800; color: #6c757d; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.5rem; }
+        .section-card { background: white; border-radius: 12px; padding: 2rem; box-shadow: 0 4px 6px rgba(0,0,0,0.02); margin-bottom: 1.5rem; border: 1px solid #f8f9fa;}
+        .section-title { font-weight: 800; font-size: 1.05rem; color: #1e293b; display: flex; align-items: center; gap: 10px; margin-bottom: 1.5rem; }
+        .photo-upload-area { border: 2px dashed #cbd5e1; background-color: #f1f5f9; border-radius: 8px; height: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #64748b; cursor: pointer; transition: 0.2s; padding: 2rem;}
+        .photo-upload-area:hover { background-color: #e2e8f0; border-color: #94a3b8; }
+        .health-option { border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem; margin-bottom: 0.8rem; display: flex; align-items: center; gap: 12px; cursor: pointer; font-weight: 600; color: #475569; transition: 0.2s;}
+        .health-option.active { border-color: #0b408b; border-width: 2px; color: #0b408b; background-color: #f8faff; margin-left: -1px; margin-right: -1px;}
+        .health-option .custom-radio { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #cbd5e1; display: flex; align-items: center; justify-content: center; }
+        .health-option.active .custom-radio { border-color: #0b408b; }
+        .health-option.active .custom-radio::after { content: ''; width: 10px; height: 10px; border-radius: 50%; background-color: #0b408b; }
+        .btn-valider { background-color: #0b408b; color: white; font-weight: bold; padding: 1rem; border-radius: 6px; width: 100%; border: none; font-size: 1rem; display: flex; justify-content: center; align-items: center; gap: 10px; transition: 0.2s;}
+        .btn-valider:hover { background-color: #0a3575; }
+        .level-btn { border: 1px solid #cbd5e1; background: white; color: #64748b; font-weight: bold; padding: 0.6rem 1.2rem; cursor: pointer; transition: 0.2s; margin-right: -1px;}
+        .level-btn:first-child { border-top-left-radius: 6px; border-bottom-left-radius: 6px; }
+        .level-btn:last-child { border-top-right-radius: 6px; border-bottom-right-radius: 6px; }
+        .level-btn.active { background-color: white; color: #0b408b; border-color: #0b408b; z-index: 1; position: relative; box-shadow: 0 0 0 1px #0b408b;}
+        .level-btn:hover:not(.active) { background-color: #f8fafc; z-index: 1; position: relative;}
+        .input-icon-group { position: relative; }
+        .input-icon-group i { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: #64748b; font-size: 1.1rem;}
+        .input-icon-group .form-control { padding-left: 3rem; background-color: white; border: 1px solid #cbd5e1;}
+    </style>
+</head>
+<body>
+    <!-- Top Navigation -->
+    <nav class="topbar">
+        <div class="d-flex align-items-center">
+            <h5 class="fw-bold mb-0 text-ibn-blue me-5" style="letter-spacing: 1px">FOYER UNIVERSITAIRE</h5>
+            <a href="demo-direction.html" class="nav-link-top">Tableau de bord</a>
+            <a href="demo-inscription.html" class="nav-link-top active">Inscription</a>
+        </div>
+        <div class="d-flex align-items-center gap-4">
+            <i class="bi bi-bell fs-5 text-muted cursor-pointer"></i>
+            <i class="bi bi-person-circle fs-5 text-muted cursor-pointer"></i>
+        </div>
+    </nav>
+
+    <div class="container-fluid" style="max-width: 1300px; padding: 2.5rem 3rem;">
+        
+        <!-- Header -->
+        <div class="mb-4">
+            <h3 class="fw-bold text-ibn-blue mb-2">Inscription Nouvelle Étudiante - Foyer Ibn Jazzar</h3>
+            <p class="text-muted" style="font-size: 0.95rem;">Veuillez compléter tous les champs requis pour finaliser l'enregistrement de la résidente.</p>
+        </div>
+
+        <div class="row">
+            <!-- Left Column: Form Sections -->
+            <div class="col-lg-8">
+                
+                <!-- Section 1: Informations Personnelles -->
+                <div class="section-card">
+                    <div class="section-title">
+                        <i class="bi bi-person-fill text-ibn-blue"></i> Informations Personnelles
+                    </div>
+                    
+                    <div class="row g-4 mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label">NOM</label>
+                            <input type="text" class="form-control" placeholder="Entrez le nom">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">PRÉNOM</label>
+                            <input type="text" class="form-control" placeholder="Entrez le prénom">
+                        </div>
+                    </div>
+                    
+                    <div class="row g-4 mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label">CIN (8 CHIFFRES)</label>
+                            <input type="text" class="form-control" placeholder="Ex: 01234567">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">TÉLÉPHONE</label>
+                            <input type="text" class="form-control" placeholder="+216 -- --- ---">
+                        </div>
+                    </div>
+
+                    <div class="row g-4 mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label">DATE DE NAISSANCE</label>
+                            <div class="input-icon-group">
+                                <input type="date" class="form-control" style="padding-left: 1rem; background-color: #e2e8f0; border: none; color: #64748b;">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">ANNÉE DU BAC</label>
+                            <input type="text" class="form-control" placeholder="AAAA">
+                        </div>
+                    </div>
+
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <label class="form-label">ADRESSE RÉSIDENTIELLE</label>
+                            <input type="text" class="form-control" placeholder="Rue, Ville, Code Postal">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">E-MAIL</label>
+                            <input type="email" class="form-control" placeholder="exemple@email.com">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 2: Cursus Universitaire -->
+                <div class="section-card">
+                    <div class="section-title">
+                        <i class="bi bi-mortarboard-fill text-ibn-blue"></i> Cursus Universitaire
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="form-label">FACULTÉ / INSTITUT</label>
+                        <input type="text" class="form-control" placeholder="Nom de l'établissement d'enseignement supérieur">
+                    </div>
+
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <label class="form-label">NIVEAU D'ÉTUDE</label>
+                            <div class="d-flex">
+                                <button class="level-btn active">L1</button>
+                                <button class="level-btn">L2</button>
+                                <button class="level-btn">L3</button>
+                                <button class="level-btn">M1</button>
+                                <button class="level-btn">M2</button>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">SPÉCIALITÉ / FILIÈRE</label>
+                            <input type="text" class="form-control" placeholder="Ex: Informatique, Médecine...">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3: Contact & Urgence -->
+                <div class="section-card mb-lg-0">
+                    <div class="section-title">
+                        <i class="bi bi-people-fill text-ibn-blue"></i> Contact & Urgence
+                    </div>
+                    
+                    <h6 class="fw-bold mb-3" style="font-size: 0.85rem; color: #475569;"><i class="bi bi-person me-2"></i> Informations du Père</h6>
+                    <div class="row g-4 mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label">NOM DU PÈRE</label>
+                            <input type="text" class="form-control" placeholder="Nom du père">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">PRÉNOM DU PÈRE</label>
+                            <input type="text" class="form-control" placeholder="Prénom du père">
+                        </div>
+                        <div class="col-md-12 mt-3">
+                            <label class="form-label">TÉLÉPHONE DU PÈRE</label>
+                            <input type="text" class="form-control" placeholder="+216 -- --- ---">
+                        </div>
+                    </div>
+
+                    <h6 class="fw-bold mb-3 mt-4" style="font-size: 0.85rem; color: #475569;"><i class="bi bi-person me-2"></i> Informations de la Mère</h6>
+                    <div class="row g-4 mb-2">
+                        <div class="col-md-6">
+                            <label class="form-label">NOM DE LA MÈRE</label>
+                            <input type="text" class="form-control" placeholder="Nom de la mère">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">PRÉNOM DE LA MÈRE</label>
+                            <input type="text" class="form-control" placeholder="Prénom de la mère">
+                        </div>
+                        <div class="col-md-12 mt-3">
+                            <label class="form-label">TÉLÉPHONE DE LA MÈRE</label>
+                            <input type="text" class="form-control" placeholder="+216 -- --- ---">
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+
+            <!-- Right Column: Settings & Validation -->
+            <div class="col-lg-4">
+                
+                <!-- Section: Photo -->
+                <div class="section-card text-center" style="padding: 1.5rem;">
+                    <div class="fw-bold mb-3" style="font-size: 0.75rem; letter-spacing: 1px; color: #475569;">PHOTO DE PROFIL</div>
+                    <div class="photo-upload-area mb-3">
+                        <i class="bi bi-camera fs-1 mb-2"></i>
+                        <p class="mb-0" style="font-size: 0.85rem; font-weight: 500;">Déposez votre photo<br>d'identité ici ou cliquez<br>pour parcourir</p>
+                    </div>
+                    <p class="text-muted mb-3" style="font-size: 0.65rem; font-style: italic;">Format accepté: JPG, PNG (Max 2Mo). Fond blanc recommandé.</p>
+                    <button class="btn fw-bold" style="color: #0b408b; background: transparent; border: none; font-size: 0.9rem;">
+                        <i class="bi bi-upload me-2"></i> Modifier la photo
+                    </button>
+                </div>
+
+                <!-- Section: Santé -->
+                <div class="section-card" style="padding: 1.5rem;">
+                    <div class="fw-bold mb-3" style="font-size: 0.75rem; letter-spacing: 1px; color: #475569;">ÉTAT DE SANTÉ</div>
+                    
+                    <div class="health-option active" onclick="selectHealth(this)">
+                        <div class="custom-radio"></div>
+                        Standard
+                    </div>
+                    <div class="health-option" onclick="selectHealth(this)">
+                        <div class="custom-radio"></div>
+                        Handicap
+                    </div>
+                    <div class="health-option" onclick="selectHealth(this)">
+                        <div class="custom-radio"></div>
+                        Maladie Chronique
+                    </div>
+
+                    <div class="mt-3 p-3 rounded" style="background-color: #f1f5f9; border: 1px solid #e2e8f0;">
+                        <div class="d-flex align-items-start gap-2 text-ibn-blue">
+                            <i class="bi bi-info-circle-fill mt-1"></i>
+                            <p class="mb-0" style="font-size: 0.75rem; line-height: 1.4; font-weight: 500;">Note : Les cas de santé prioritaires sont affectés au <strong>1er étage</strong> pour faciliter l'accès.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section: Validation -->
+                <div class="section-card" style="padding: 1.5rem; background-color: #e2e8f0; border: none;">
+                    <label class="form-label">BADGE RFID (UNIQUE ID)</label>
+                    <div class="input-icon-group mb-4">
+                        <i class="bi bi-upc-scan"></i>
+                        <input type="text" class="form-control shadow-sm" placeholder="Scannez ou entrez ID" style="padding: 1rem; padding-left: 3.5rem; border-radius: 6px; font-weight: bold; border:none;">
+                    </div>
+
+                    <button class="btn-valider shadow-sm mb-3">
+                        <i class="bi bi-person-add"></i> Valider l'inscription
+                    </button>
+                    
+                    <div class="text-center">
+                        <a href="demo-etudiantes.html" class="text-decoration-none fw-bold" style="color: #475569; font-size: 0.9rem;">Annuler & Retour</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function selectHealth(element) {
+            document.querySelectorAll('.health-option').forEach(el => el.classList.remove('active'));
+            element.classList.add('active');
+        }
+
+        document.querySelectorAll('.level-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.level-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

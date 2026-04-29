@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>IBN JAZZAR - Gestion Étudiantes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            color: #333;
+            margin: 0;
+        }
+
+        .bg-ibn-blue {
+            background-color: #0b408b !important;
+        }
+
+        .text-ibn-blue {
+            color: #0b408b !important;
+        }
+
+        .sidebar {
+            width: 260px;
+            min-height: 100vh;
+            background-color: white;
+            border-right: 1px solid #dee2e6;
+        }
+
+        .sidebar-link {
+            border-radius: 8px;
+            padding: 12px 20px;
+            font-weight: 500;
+            transition: all 0.2s;
+            color: #212529;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 5px;
+        }
+
+        .sidebar-link:hover {
+            background-color: #f4f7f9;
+        }
+
+        .sidebar-link.active {
+            background-color: #f8f9fa;
+            color: #212529 !important;
+        }
+
+        .sidebar-link.active i {
+            color: #0d6efd !important;
+        }
+
+        .sidebar-link i {
+            font-size: 1.2rem;
+            color: #6c757d;
+        }
+
+        .dashboard-card {
+            border: none !important;
+            border-radius: 1rem !important;
+            height: 100%;
+            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .icon-box {
+            background-color: #e6f0fa;
+            color: #0b408b;
+            border-radius: .5rem;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+
+        .topbar {
+            background-color: white;
+            border-bottom: 1px solid #dee2e6;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .search-input {
+            border: none;
+            background-color: #f8f9fa;
+            border-radius: 0 50rem 50rem 0;
+            padding: 0.5rem 1.5rem 0.5rem 0.5rem;
+            width: 300px;
+            outline: none;
+            font-size: 0.9rem;
+        }
+
+        .search-group {
+            background-color: #f8f9fa;
+            border-radius: 50rem;
+        }
+
+        .btn-primary-ibn {
+            background-color: #0b408b;
+            border-color: #0b408b;
+            border-radius: 8px;
+            padding: 10px 20px;
+            font-weight: 600;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary-ibn:hover {
+            background-color: #0a3575;
+        }
+
+        .table th {
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            color: #6c757d;
+            text-transform: uppercase;
+            border-bottom: none;
+        }
+
+        .table td {
+            vertical-align: middle;
+            border-bottom: 1px solid #f1f3f5;
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 6px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="d-flex w-100 h-100">
+        <!-- Sidebar -->
+        <div class="sidebar d-flex flex-column p-4">
+            <div class="mb-5">
+                <h5 class="fw-bold mb-0 text-ibn-blue" style="letter-spacing: 1px">FOYER UNIVERSITAIRE</h5>
+                <h5 class="fw-bold mb-1 text-ibn-blue" style="letter-spacing: 1px">IBN JAZZAR</h5>
+                <small class="text-muted" style="font-size: 0.75rem; letter-spacing: 1px">Gestion
+                    Institutionnelle</small>
+            </div>
+
+            <ul class="nav flex-column mb-auto">
+                <li class="nav-item"><a href="#"
+                        onclick="event.preventDefault(); window.location.href='demo-direction.html';"
+                        class="sidebar-link"><i class="bi bi-grid-1x2"></i> Tableau de bord</a></li>
+                <li class="nav-item"><a href="#" class="sidebar-link"><i class="bi bi-door-closed"></i> Chambres</a>
+                </li>
+                <li class="nav-item"><a href="#" class="sidebar-link"><i class="bi bi-cash-stack"></i> Paiements</a>
+                </li>
+                <li class="nav-item border-end border-primary border-4"
+                    style="margin-right: -24px; padding-right: 24px;">
+                    <a href="#" class="sidebar-link active"><i class="bi bi-people fw-bold" style="color: #0d6efd;"></i>
+                        <span class="fw-bold text-dark">Étudiantes</span></a>
+                </li>
+                <li class="nav-item"><a href="#" class="sidebar-link"><i class="bi bi-card-checklist"></i>
+                        Affectations</a></li>
+                <li class="nav-item"><a href="#" class="sidebar-link"><i class="bi bi-shield-lock"></i> Accès</a></li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-grow-1 d-flex flex-column" style="overflow-y: auto; height: 100vh;">
+            <!-- Topbar -->
+            <header class="topbar">
+                <div class="d-flex align-items-center search-group px-3 py-1">
+                    <i class="bi bi-search text-muted me-2"></i>
+                    <input type="text" class="search-input" placeholder="Rechercher une étudiante..." />
+                </div>
+                <div class="d-flex align-items-center gap-4">
+                    <div class="position-relative" style="cursor: pointer;">
+                        <i class="bi bi-bell fs-5 text-muted"></i>
+                        <span
+                            class="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-light rounded-circle"></span>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="text-end">
+                            <div class="fw-bold text-ibn-blue mb-0" style="font-size: 0.8rem; letter-spacing: 0.5px">
+                                PORTAIL ADMIN</div>
+                            <div class="text-muted" style="font-size: 0.7rem">Paramètres</div>
+                        </div>
+                        <div class="rounded border border-secondary border-opacity-25 overflow-hidden ms-2"
+                            style="width: 35px; height: 35px;">
+                            <img src="https://ui-avatars.com/api/?name=A&background=random&color=fff" alt="Avatar"
+                                width="100%" height="100%" />
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="p-4 position-relative flex-grow-1">
+                <!-- Header Row -->
+                <div class="d-flex justify-content-between align-items-end mb-4">
+                    <div>
+                        <h1 class="fw-bold fs-2" style="color: #1a202c">Étudiantes</h1>
+                        <p class="text-muted fs-6 mb-0">Gestion globale de la base de données des résidentes.</p>
+                    </div>
+                    <div class="d-flex gap-3">
+                        <button class="btn btn-outline-primary bg-white fw-bold d-flex align-items-center gap-2"
+                            style="color: #0b408b; border-color: #e2e8f0; border-radius: 8px;">
+                            <i class="bi bi-file-earmark-arrow-down"></i> Exporter CSV
+                        </button>
+                        <button class="btn-primary-ibn" onclick="window.location.href='demo-inscription.html'">
+                            <i class="bi bi-person-plus"></i> Nouvelle Étudiante
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Filter and Stats Bar -->
+                <div class="d-flex gap-3 mb-4">
+                    <div class="card border-0 shadow-sm rounded-4 flex-grow-1 p-3 d-flex flex-row align-items-center">
+                        <span class="fw-bold text-muted me-3" style="font-size: 0.85rem; letter-spacing: 1px">FILTRES
+                            :</span>
+                        <div class="d-flex gap-4">
+                            <div class="d-flex align-items-center text-ibn-blue fw-bold" style="cursor: pointer;">
+                                Tous les Blocs <i class="bi bi-chevron-down ms-2 text-muted"
+                                    style="font-size: 0.8rem"></i>
+                            </div>
+                            <div class="d-flex align-items-center text-ibn-blue fw-bold bg-transparent"
+                                style="cursor: pointer;">
+                                <select class="form-select border-0 text-ibn-blue fw-bold bg-transparent shadow-none"
+                                    style="cursor: pointer; padding-left: 0; padding-right: 30px; background-image: url('data:image/svg+xml,%3csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 16 16\'%3e%3cpath fill=\'none\' stroke=\'%236c757d\' stroke-linecap=\'round\' stroke-linejoin=\'round\' stroke-width=\'2\' d=\'m2 5 6 6 6-6\'/%3e%3c/svg%3e');">
+                                    <option value="all">Tous les Statuts</option>
+                                    <option value="retard">Retard Paiement</option>
+                                    <option value="non_paye">Non Payé</option>
+                                    <option value="entree_non_securise">Entrée Non Sécurisée</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button class="btn-primary-ibn ms-auto" style="width: 40px; height: 40px; padding:0;">
+                            <i class="bi bi-filter"></i>
+                        </button>
+                    </div>
+                    <div class="card shadow-sm rounded-4 text-white p-3 d-flex flex-row align-items-center justify-content-between bg-ibn-blue"
+                        style="min-width: 280px; border: none;">
+                        <div class="icon-box text-white bg-white bg-opacity-25 rounded mb-0 me-3"
+                            style="width: 45px; height: 45px;">
+                            <i class="bi bi-people fs-5 text-white"></i>
+                        </div>
+                        <div>
+                            <div class="text-uppercase opacity-75 fw-bold"
+                                style="font-size: 0.7rem; letter-spacing: 1px">TOTAL RÉSIDENTES</div>
+                            <div class="d-flex align-items-center gap-2">
+                                <h3 class="fw-bold mb-0">999</h3>
+                                <span class="fw-bold opacity-75" style="font-size: 0.7rem">+12 CE MOIS</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Table Card -->
+                <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4">
+                    <table class="table mb-0 align-middle">
+                        <thead style="background-color: #f8f9fa;">
+                            <tr>
+                                <th class="py-3 px-4">NOM COMPLET</th>
+                                <th class="py-3 px-3">ID BADGE</th>
+                                <th class="py-3 px-3">FACULTÉ / ANNÉE</th>
+                                <th class="py-3 px-3">LOGEMENT</th>
+                                <th class="py-3 px-3">PAIEMENTS</th>
+                                <th class="py-3 px-3">STATUT COMPTE</th>
+                                <th class="py-3 px-4 text-end">ACTIONS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="student-table-body">
+                            <!-- Les lignes seront générées par le script JS -->
+                        </tbody>
+                    </table>
+
+                    <div class="bg-light p-3 border-top px-4 d-flex justify-content-between align-items-center">
+                        <span class="text-muted fw-semibold" style="font-size: 0.85rem;">Affichage de 1-4 sur 999
+                            étudiantes</span>
+                        <div class="d-flex align-items-center gap-3 text-ibn-blue fw-bold" id="pagination-controls"
+                            style="font-size: 1.2rem;">
+                            <i class="bi bi-chevron-left" style="cursor: pointer;"></i>
+                            <div class="pagination-btn rounded bg-ibn-blue text-white d-flex align-items-center justify-content-center"
+                                style="width: 35px; height: 35px; cursor: pointer;" onclick="changePage(1, this)">1
+                            </div>
+                            <div class="pagination-btn d-flex align-items-center justify-content-center text-ibn-blue"
+                                style="width: 35px; height: 35px; cursor: pointer;" onclick="changePage(2, this)">2
+                            </div>
+                            <div class="pagination-btn d-flex align-items-center justify-content-center text-ibn-blue"
+                                style="width: 35px; height: 35px; cursor: pointer;" onclick="changePage(3, this)">3
+                            </div>
+                            <i class="bi bi-chevron-right" style="cursor: pointer;"></i>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const studentsData = {
+            1: [
+                { id: "YM", name: "Yasmine Mansour", email: "y.mansour@univ-aegis.tn", badge: "88219", faculty: "Informatique de Gestion", room: "Bloc A, Ch. 402", statusS1: "PAYÉ", statusS2: "PAYÉ", accountStatus: "Actif" },
+                { id: "MT", name: "Mariem Trabelsi", email: "m.trabelsi@univ-aegis.tn", badge: "90124", faculty: "Économie", room: "Bloc B, Ch. 112", statusS1: "PAYÉ", statusS2: "EN ATTENTE", accountStatus: "Bloqué" },
+                { id: "SB", name: "Samiha Ben Amor", email: "s.benamor@univ-aegis.tn", badge: "77218", faculty: "Gestion", room: "Bloc A, Ch. 05", statusS1: "PAYÉ", statusS2: "PAYÉ", accountStatus: "Actif" },
+                { id: "SJ", name: "Sonia Jendoubi", email: "s.jendoubi@univ-aegis.tn", badge: "81552", faculty: "ISBS", room: "Bloc A, Ch. 221", statusS1: "PAYÉ", statusS2: "EN ATTENTE", accountStatus: "Actif" }
+            ],
+            2: [
+                { id: "AB", name: "Amira Belhadj", email: "a.belhadj@univ-aegis.tn", badge: "82341", faculty: "Lettres", room: "Bloc C, Ch. 301", statusS1: "PAYÉ", statusS2: "PAYÉ", accountStatus: "Actif" },
+                { id: "FK", name: "Fatma Kallel", email: "f.kallel@univ-aegis.tn", badge: "85562", faculty: "Droit", room: "Bloc A, Ch. 105", statusS1: "PAYÉ", statusS2: "PAYÉ", accountStatus: "Actif" },
+                { id: "LH", name: "Leila Hamdi", email: "l.hamdi@univ-aegis.tn", badge: "87723", faculty: "Médecine", room: "Bloc B, Ch. 412", statusS1: "EN ATTENTE", statusS2: "EN ATTENTE", accountStatus: "Bloqué" },
+                { id: "RG", name: "Rim Gharbi", email: "r.gharbi@univ-aegis.tn", badge: "89901", faculty: "Beaux Arts", room: "Bloc D, Ch. 202", statusS1: "PAYÉ", statusS2: "EN ATTENTE", accountStatus: "Actif" }
+            ],
+            3: [
+                { id: "ZK", name: "Zohra Khammassi", email: "z.khammassi@univ-aegis.tn", badge: "84432", faculty: "SVT", room: "Bloc C, Ch. 101", statusS1: "PAYÉ", statusS2: "PAYÉ", accountStatus: "Actif" },
+                { id: "ND", name: "Nour Dridi", email: "n.dridi@univ-aegis.tn", badge: "81123", faculty: "Psychologie", room: "Bloc A, Ch. 315", statusS1: "PAYÉ", statusS2: "PAYÉ", accountStatus: "Actif" },
+                { id: "IH", name: "Ines Hadda", email: "i.hadda@univ-aegis.tn", badge: "80094", faculty: "Architecture", room: "Bloc B, Ch. 210", statusS1: "EN ATTENTE", statusS2: "EN ATTENTE", accountStatus: "Actif" },
+                { id: "SJ", name: "Salma Jaber", email: "s.jaber@univ-aegis.tn", badge: "86657", faculty: "Journalisme", room: "Bloc D, Ch. 110", statusS1: "PAYÉ", statusS2: "PAYÉ", accountStatus: "Actif" }
+            ]
+        };
+
+        function renderTable(page) {
+            const tbody = document.getElementById('student-table-body');
+            tbody.innerHTML = '';
+
+            studentsData[page].forEach(student => {
+                const s1BadgeClass = student.statusS1 === "PAYÉ" ? "bg-primary text-primary" : "bg-danger text-danger";
+                const s2BadgeClass = student.statusS2 === "PAYÉ" ? "bg-primary text-primary" : "bg-danger text-danger";
+                const accountStatusClass = student.accountStatus === "Actif" ? "text-success" : "text-danger";
+                const statusDotClass = student.accountStatus === "Actif" ? "bg-success" : "bg-danger";
+                const initialBg = student.accountStatus === "Bloqué" ? "#e2e8f0" : (student.id === "SB" ? "rgba(220, 53, 69, 0.1)" : "#e6f0fa");
+                const initialTextColor = student.id === "SB" ? "#dc3545" : "#0d6efd";
+
+                const row = `
+                    <tr>
+                        <td class="px-4 py-3">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 40px; height: 40px; background-color: ${initialBg}; color: ${initialTextColor}">${student.id}</div>
+                                <div>
+                                    <div class="fw-bold" style="color: #343a40; font-size: 0.95rem;">${student.name}</div>
+                                    <div class="text-muted" style="font-size: 0.8rem;">${student.email}</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-3 py-3 text-muted" style="font-size: 0.85rem;">#RFID-<br/>${student.badge}</td>
+                        <td class="px-3 py-3" style="font-size: 0.9rem; color: #495057;">${student.faculty}</td>
+                        <td class="px-3 py-3">
+                            <div class="d-flex align-items-center fw-bold" style="font-size: 0.9rem; color: #495057;">
+                                <i class="bi bi-door-closed me-2 text-ibn-blue"></i> ${student.room}
+                            </div>
+                        </td>
+                        <td class="px-3 py-3" style="font-size: 0.85rem;">
+                            <div class="mb-1">S1 (72,5): <span class="badge ${s1BadgeClass} bg-opacity-10">${student.statusS1}</span></div>
+                            <div>S2 (50,5): <span class="badge ${s2BadgeClass} bg-opacity-10">${student.statusS2}</span></div>
+                        </td>
+                        <td class="px-3 py-3">
+                            <span class="${accountStatusClass} fw-bold d-flex align-items-center gap-2" style="font-size: 0.85rem;">
+                                <span class="status-dot ${statusDotClass}"></span> ${student.accountStatus}
+                            </span>
+                        </td>
+                        <td class="px-4 py-3 text-end"><i class="bi bi-three-dots text-muted cursor-pointer fs-5"></i></td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+        }
+
+        function changePage(page, btn) {
+            document.querySelectorAll('.pagination-btn').forEach(b => {
+                b.classList.remove('bg-ibn-blue', 'text-white');
+                b.classList.add('text-ibn-blue');
+            });
+            btn.classList.remove('text-ibn-blue');
+            btn.classList.add('bg-ibn-blue', 'text-white', 'rounded');
+            renderTable(page);
+        }
+
+        // Initial render
+        renderTable(1);
+    </script>
+</body>
+
+</html>

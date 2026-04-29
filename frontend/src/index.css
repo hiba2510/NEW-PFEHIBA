@@ -1,0 +1,245 @@
+/* Base Styles for Ibn Jazzar */
+body {
+    background-color: #f8f9fa;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: #333;
+}
+
+/* Custom CSS required based on exactly reproducing the design image provided */
+.bg-ibn-blue {
+    background-color: #0b408b;
+    /* Main deeply saturated corporate blue from image */
+}
+
+.text-ibn-blue {
+    color: #0b408b;
+}
+
+.login-left-panel {
+    min-height: 100vh;
+    background: linear-gradient(rgba(11, 64, 139, 0.85), rgba(11, 64, 139, 0.95)),
+        url('./assets/building-bg.jpg') no-repeat center center / cover;
+    color: white;
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.login-right-panel {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 3rem 10%;
+    background-color: white;
+}
+
+.role-btn {
+    border: 1px solid #dee2e6;
+    background-color: #f8f9fa;
+    color: #6c757d;
+    padding: 10px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+    cursor: pointer;
+}
+
+.role-btn:hover {
+    background-color: #e9ecef;
+}
+
+.role-btn.active {
+    border-color: #0b408b;
+    background-color: #e6f0fa;
+    color: #0b408b;
+}
+
+.role-btn i {
+    font-size: 1.25rem;
+}
+
+.custom-input-group {
+    background-color: #f1f3f5;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    padding: 5px 15px;
+    display: flex;
+    align-items: center;
+}
+
+.custom-input-group:focus-within {
+    border-color: #0b408b;
+    background-color: white;
+}
+
+.custom-input-group i {
+    color: #6c757d;
+    margin-right: 10px;
+}
+
+.custom-input {
+    border: none;
+    background: transparent;
+    padding: 10px 0;
+    flex: 1;
+}
+
+.custom-input:focus {
+    outline: none;
+}
+
+.btn-primary-ibn {
+    background-color: #0b408b;
+    border-color: #0b408b;
+    border-radius: 8px;
+    padding: 12px;
+    font-weight: 600;
+}
+
+.btn-primary-ibn:hover {
+    background-color: #0a336e;
+    border-color: #0a336e;
+}
+
+/* Sidebar & Navigation Styles */
+.sidebar {
+    width: 260px;
+    min-height: 100vh;
+    background-color: #ffffff;
+    border-right: 1px solid #e9ecef;
+    display: flex;
+    flex-direction: column;
+    padding: 2rem 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.sidebar-link {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    padding: 12px 18px !important;
+    margin-bottom: 8px;
+    border-radius: 12px;
+    color: #495057;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sidebar-link i {
+    font-size: 1.25rem;
+    color: #adb5bd;
+    transition: color 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+}
+
+.sidebar-link:hover {
+    background-color: #f8f9fa;
+    color: #0b408b;
+}
+
+.sidebar-link:hover i {
+    color: #0b408b;
+}
+
+.sidebar-link.active {
+    background-color: #0b408b !important;
+    color: #ffffff !important;
+    box-shadow: 0 10px 15px -3px rgba(11, 64, 139, 0.2);
+}
+
+.sidebar-link.active i {
+    color: #ffffff !important;
+}
+
+.sidebar-link.text-danger:hover {
+    background-color: #fff5f5;
+    color: #dc3545;
+}
+
+.sidebar-link.text-danger:hover i {
+    color: #dc3545;
+}
+
+/* Dashboard Cards */
+.dashboard-card {
+    background: #ffffff;
+    border: none !important;
+    border-radius: 20px !important;
+    padding: 1.5rem;
+    height: 100%;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.icon-box {
+    width: 48px;
+    height: 48px;
+    background: #eef2ff;
+    color: #0b408b;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.25rem;
+}
+
+.icon-box i {
+    font-size: 1.5rem;
+}
+
+/* Topbar */
+.topbar {
+    background-color: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #e9ecef;
+    padding: 0.75rem 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 90;
+}
+
+.search-container {
+    position: relative;
+    width: 300px;
+}
+
+.search-input {
+    width: 100%;
+    border: 1px solid #e9ecef;
+    background-color: #f8f9fa;
+    border-radius: 12px;
+    padding: 0.6rem 1rem 0.6rem 2.5rem;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+}
+
+.search-input:focus {
+    background-color: #ffffff;
+    border-color: #0b408b;
+    box-shadow: 0 0 0 4px rgba(11, 64, 139, 0.1);
+    outline: none;
+}
