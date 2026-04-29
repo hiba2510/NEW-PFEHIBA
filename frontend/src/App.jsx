@@ -6,6 +6,7 @@ import ChambresPage from './pages/ChambresPage';
 import InscriptionPage from './pages/InscriptionPage';
 import AccesPage from './pages/AccesPage';
 import PaiementsPage from './pages/PaiementsPage';
+import AffectationsPage from './pages/AffectationsPage';
 import Layout from './components/Layout';
 
 function App() {
@@ -20,7 +21,7 @@ function App() {
                     <Route path="/inscription" element={<InscriptionPage />} />
                     <Route path="/chambres" element={<ChambresPage />} />
                     <Route path="/paiements" element={<PaiementsPage />} />
-                    <Route path="/affectations" element={<div>Gestion des Affectations (À venir)</div>} />
+                    <Route path="/affectations" element={<AffectationsPage />} />
                     <Route path="/acces" element={<AccesPage />} />
                     <Route path="/calendrier" element={<div>Calendrier (À venir)</div>} />
                 </Route>

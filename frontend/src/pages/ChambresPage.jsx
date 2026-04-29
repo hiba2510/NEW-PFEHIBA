@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 const ChambresPage = () => {
+    const navigate = useNavigate();
     const [activeBloc, setActiveBloc] = useState('A');
     const [activeType, setActiveType] = useState('Tous');
     const [searchQuery, setSearchQuery] = useState('');
@@ -121,7 +123,13 @@ const ChambresPage = () => {
                         <span className="text-uppercase" style={{backgroundColor: '#e6f0fa', color: '#0b408b', fontSize: '0.7rem', fontWeight: 800, padding: '4px 10px', borderRadius: '50px', letterSpacing: '0.5px'}}>LIBRE</span>
                     </div>
                     <h4 className="fw-bold text-muted fst-italic mb-4 mt-2" style={{opacity: 0.5}}>Disponible</h4>
-                    <div className="mb-3 fw-bold d-flex align-items-center justify-content-center" style={{border: '1px dashed #ced4da', color: '#0b408b', borderRadius: '8px', padding: '12px', cursor: 'pointer', transition: 'all 0.2s'}} onMouseOver={e => e.target.style.backgroundColor='#f8f9fa'} onMouseOut={e => e.target.style.backgroundColor='transparent'}>
+                    <div 
+                        className="mb-3 fw-bold d-flex align-items-center justify-content-center" 
+                        style={{border: '1px dashed #ced4da', color: '#0b408b', borderRadius: '8px', padding: '12px', cursor: 'pointer', transition: 'all 0.2s'}} 
+                        onMouseOver={e => e.target.style.backgroundColor='#f8f9fa'} 
+                        onMouseOut={e => e.target.style.backgroundColor='transparent'}
+                        onClick={() => navigate('/affectations')}
+                    >
                         + Assigner
                     </div>
                     <div className="mt-auto d-flex justify-content-between align-items-end pt-1">
